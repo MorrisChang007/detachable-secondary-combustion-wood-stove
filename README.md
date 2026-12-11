@@ -31,8 +31,8 @@
 - `CHANGELOG.md` — 版本紀錄 / Version history
 - `README_版本管理.md` — 版本管理說明 / Version management guide
 
-> 注意：`.FCStd` 模型檔與 SolidWorks 巨集（Big5 編碼）因 GitHub 上傳工具僅接受 UTF-8 純文字，未包含在此 repo 的首次上傳中；可由 `build_wood_stove.py` 重新產生，或以網頁上傳補上。
-> Note: `.FCStd` model files and the SolidWorks macros (Big5-encoded) are not in this first upload, because the GitHub upload tool accepts UTF-8 text only. The FreeCAD model can be regenerated from `build_wood_stove.py`; the macros can be added via the GitHub web UI.
+> 注意：`.FCStd` 模型檔因 GitHub 上傳工具僅接受 UTF-8 純文字，未包含在此 repo 中；可由 `build_wood_stove.py` 重新產生。SolidWorks 巨集（`.bas` / `.swb`）已由本地 Big5 原檔轉為 UTF-8 上傳，內容相同；在 SolidWorks 中執行請用本地 Big5 原檔，UTF-8 版的中文訊息可能顯示亂碼。
+> Note: `.FCStd` model files are not in this repo, because the GitHub upload tool accepts UTF-8 text only; the FreeCAD model can be regenerated from `build_wood_stove.py`. The SolidWorks macros (`.bas` / `.swb`) have been converted from the local Big5 originals to UTF-8 and uploaded; their content is identical. Run the local Big5 originals in SolidWorks — Chinese messages in the UTF-8 versions may display garbled.
 
 ## 如何製作 / How to build
 
