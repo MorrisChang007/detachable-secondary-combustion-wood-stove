@@ -1,0 +1,22 @@
+# FreeCAD / Muse 工作目錄版本管理
+# 原則：原始檔進 Git，生成物可以進也可以不進，這裡的設定是
+# 全部進 Git（切雷射時直接用 tag 的 DXF，不用重跑 FreeCAD），
+# 只有備份和快取不進。
+
+# FreeCAD 自動備份
+*.FCBak
+*.FCStd1
+
+# Python 快取
+__pycache__/
+*.pyc
+*.pyo
+
+# 系統檔案
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本機暫存（如果你用 save_version.py，它會把快照放在 versions/，那個要進 Git）
+# 如果你不想把快照也進 Git，把下面一行取消註解：
+# versions/
