@@ -476,9 +476,24 @@ def main():
             assert abs(b.Shape.BoundBox.ZMin - 173.0) < 0.001, f"{b.Name} tab bottom not Z173: {b.Shape.BoundBox.ZMin}"
             assert abs(b.Shape.BoundBox.ZMax - 200.0) < 0.001, f"{b.Name} top not Z200: {b.Shape.BoundBox.ZMax}"
 
+    # DXF filenames include plate thickness (v1.4: 1 mm outer/bottom/top,
+    # 2 mm inner/grate/pot supports) so 1 mm / 2 mm parts cannot be mixed
+    # up at the laser cutter. KeyError on an unknown plate name is
+    # intentional: a new plate must get an explicit thickness here.
+    DXF_THICKNESS = {
+        "wood_stove_bottom": 1, "wood_stove_top_frame": 1,
+        "wood_stove_outer_front": 1, "wood_stove_outer_back": 1,
+        "wood_stove_outer_left": 1, "wood_stove_outer_right": 1,
+        "wood_stove_grate": 2,
+        "wood_stove_inner_front": 2, "wood_stove_inner_back": 2,
+        "wood_stove_inner_left": 2, "wood_stove_inner_right": 2,
+        "wood_stove_pot_support_X1": 2, "wood_stove_pot_support_X2": 2,
+        "wood_stove_pot_support_Y1": 2, "wood_stove_pot_support_Y2": 2,
+    }
     import importDXF
     for b, s, nm in plates:
-        p = os.path.join(OUT_DIR, nm + ".dxf")
+        th = DXF_THICKNESS[nm]
+        p = os.path.join(OUT_DIR, f"{nm}_{th}mm.dxf")
         importDXF.export([s], p)
         print(f"saved DXF {p} {os.path.getsize(p)} bytes sketch bbox {s.Shape.BoundBox.XLength:.2f}x{s.Shape.BoundBox.YLength:.2f}")
 
